@@ -1,0 +1,12 @@
+{
+  "project": "NETCO CLOUD PC",
+  "version": "1.0.0",
+  "description": "Cloud PC điều khiển từ xa",
+  "operating_system": "Windows 11",
+  "platform": "Android",
+  "remote_access": true,
+  "storage": true,
+  "internet": true,
+  "payment": "Free",
+  "status": "In Development"
+}
