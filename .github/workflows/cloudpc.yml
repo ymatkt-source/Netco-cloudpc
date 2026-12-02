@@ -11,6 +11,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check Windows
-        run: |Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
           systeminfo
-          
