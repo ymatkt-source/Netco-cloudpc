@@ -1,0 +1,17 @@
+name: NETCO Server Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - name: Check server
+        shell: pwsh
+        run: |
+          Write-Host "NETCO CLOUD PC"
+          Get-ComputerInfo | Select-Object WindowsProductName
+          Get-CimInstance Win32_Processor | Select-Object Name
+          Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
+          Write-Host "SERVER CHECK SUCCESS"
