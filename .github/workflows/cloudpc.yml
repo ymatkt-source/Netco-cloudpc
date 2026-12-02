@@ -1,16 +1,16 @@
-
-name: Netco Windows Check
+name: NETCO Cloud PC
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ "main" ]
 
 jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - name: Check Windows
+      - name: Check Windows Desktop
+        shell: pwsh
         run: |
-          Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
-          systeminfo
+          Write-Host "NETCO CLOUD PC"
+          Get-ComputerInfo | Select-Object WindowsProductName
+          Get-Service TermService
+          Write-Host "DESKTOP CHECK COMPLETE"
