@@ -6,7 +6,13 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
-    steps:
+    steps:      - name: Check Desktop Session
+        shell: pwsh
+        run: |
+          Write-Host "Checking Windows desktop..."
+          Get-Process explorer -ErrorAction SilentlyContinue
+          Get-Service TermService
+          Write-Host "NETCO DESKTOP CHECK DONE"
       - name: Check Windows Desktop
         shell: pwsh
         run: |
