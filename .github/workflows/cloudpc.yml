@@ -13,5 +13,4 @@ jobs:
       - name: Check Windows
         run: |Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
           systeminfo
-          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
-Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+          
