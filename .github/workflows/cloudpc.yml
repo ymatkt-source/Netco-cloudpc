@@ -14,3 +14,4 @@ jobs:
         run: |
           systeminfo
           Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
+Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
