@@ -1,0 +1,16 @@
+
+name: Netco Windows Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check Windows
+        run: |
+          systeminfo
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
