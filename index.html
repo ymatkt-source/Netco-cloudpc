@@ -3,66 +3,53 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NETCO CLOUD PC</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-}
-header {
-  padding: 22px;
-  background: #17243a;
-  text-align: center;
-}
-header h1 { margin: 0; color: #60a5fa; }
-main {
-  max-width: 650px;
-  margin: 35px auto;
-  padding: 20px;
-}
-.panel {
-  background: #1e293b;
-  padding: 25px;
-  border-radius: 14px;
-}
-.status { color: #facc15; }
-button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 9px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
-  margin-top: 12px;
-}
-footer {
-  text-align: center;
-  color: #94a3b8;
-  padding: 25px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:white;font-family:Arial}
+header{padding:22px;text-align:center;background:#17243a}
+h1{color:#60a5fa;margin:0}
+main{max-width:650px;margin:25px auto;padding:15px}
+.panel{background:#1e293b;padding:22px;border-radius:15px;margin-bottom:15px}
+.status{color:#facc15}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#2563eb;color:white;font-size:16px;margin-top:12px}
+.info{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155}
+.screen{height:190px;background:#05080e;border:2px solid #475569;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:#94a3b8}
+footer{text-align:center;color:#94a3b8;padding:20px}
 </style>
 </head>
 <body>
 <header>
-  <h1>NETCO CLOUD PC</h1>
-  <p>Cloud Computer Project</p>
+<h1>NETCO CLOUD PC</h1>
+<p>Cloud Computer Dashboard</p>
 </header>
 <main>
-  <div class="panel">
-    <h2>Máy tính đám mây</h2>
-    <p>Hệ điều hành: Windows 11</p>
-    <p>Thiết bị: Android</p>
-    <p class="status">● Chưa kết nối máy chủ</p>
-    <button onclick="alert('Chưa có máy chủ Cloud PC!')">
-      Kết nối Cloud PC
-    </button>
-  </div>
+<div class="panel">
+<h2>Máy tính đám mây</h2>
+<div class="info"><span>Hệ điều hành</span><b>Windows Server 2025</b></div>
+<div class="info"><span>CPU</span><b>AMD EPYC</b></div>
+<div class="info"><span>RAM</span><b>16 GB</b></div>
+<p class="status" id="status">● Chưa kết nối máy chủ</p>
+<button onclick="connect()">Kết nối Cloud PC</button>
+<button onclick="disconnect()" style="background:#475569">Ngắt kết nối</button>
+</div>
+<div class="panel">
+<h2>Màn hình Windows</h2>
+<div class="screen" id="screen">Chưa có tín hiệu màn hình Windows</div>
+</div>
 </main>
 <footer>NETCO CLOUD PC © 2026</footer>
+<script>
+function connect(){
+document.getElementById("status").textContent="● Đang chờ máy chủ Windows";
+document.getElementById("screen").textContent="Chưa có máy chủ truyền hình ảnh";
+}
+function disconnect(){
+document.getElementById("status").textContent="● Đã ngắt kết nối";
+document.getElementById("screen").textContent="Đã ngắt kết nối";
+}
+</script>
 </body>
 </html>
+
